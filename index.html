@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RENTCAR — Premium Avtomobil Ijarasi va Ta'lim Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1. KIRISH VA RO'YXATDAN O'TISH -->
+  <div id="auth-overlay" class="auth-overlay hidden">
+    <div class="auth-card">
+      <div class="brand-row">
+        <span class="brand-badge">RC</span>
+        <span class="brand-title">RENTCAR</span>
+      </div>
+
+      <!-- Step 1: Registration -->
+      <div id="auth-step-form">
+        <h1>RENTCAR’ga xush kelibsiz!</h1>
+        <p class="subtitle">Premium avtomobil ijarasi va ta'lim markazidan foydalanish uchun ro‘yxatdan o‘ting.</p>
+        <form id="auth-register-form" class="form-grid">
+          <div class="form-group">
+            <label for="auth-first-name">Ism</label>
+            <input type="text" id="auth-first-name" placeholder="Masalan: Sanjar" required />
+          </div>
+          <div class="form-group">
+            <label for="auth-last-name">Familiya</label>
+            <input type="text" id="auth-last-name" placeholder="Masalan: Alimov" required />
+          </div>
+          <div class="form-group">
+            <label for="auth-age">Yosh</label>
+            <input type="number" id="auth-age" min="18" max="99" placeholder="25" required />
+          </div>
+          <div class="form-group">
+            <label for="auth-phone">Telefon raqam</label>
+            <input type="tel" id="auth-phone" placeholder="+998 90 123 45 67" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Davom etish →</button>
+        </form>
+      </div>
+
+      <!-- Step 2: Day / Night Theme Choice -->
+      <div id="auth-step-theme" class="hidden">
+        <h1>Kunduzgi yoki tungi rejimni tanlang</h1>
+        <p class="subtitle">Interfeys ranglarini o‘zingizga qulay holatga sozlang.</p>
+        <div class="theme-picker-grid">
+          <div class="theme-option selected" data-pick-theme="light">
+            <div class="theme-mock light-mock">
+              <div class="mock-bar"></div>
+              <div class="mock-cards"><span></span><span></span></div>
+            </div>
+            <h3>☀️ Kunduzgi rejim</h3>
+            <p>Oq, och ko‘k va yashil ranglar.</p>
+          </div>
+          <div class="theme-option" data-pick-theme="dark">
+            <div class="theme-mock dark-mock">
+              <div class="mock-bar"></div>
+              <div class="mock-cards"><span></span><span></span></div>
+            </div>
+            <h3>🌙 Tungi rejim</h3>
+            <p>Qora, to‘q kulrang va binafsha ranglar.</p>
+          </div>
+        </div>
+        <button id="auth-complete-btn" class="btn btn-primary btn-full" style="margin-top: 22px;">
+          Saytga kirish ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASOSIY PLATFORMA -->
+  <div id="rc-app" class="rc-app hidden">
+    <!-- SIDEBAR -->
+    <aside id="rc-sidebar" class="rc-sidebar">
+      <div class="sidebar-head">
+        <div class="brand-row">
+          <span class="brand-badge">RC</span>
+          <span class="brand-title">RENTCAR</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Menyuni yopish">✕</button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="menu-btn active" data-nav="dashboard">
+          <span>🚗</span>
+          <span>Asosiy Dashboard</span>
+        </button>
+        <button class="menu-btn" data-nav="rental">
+          <span>🔑</span>
+          <span>Ijara tizimi</span>
+        </button>
+        <button class="menu-btn" data-nav="learning">
+          <span>🎓</span>
+          <span>Ta'lim markazi</span>
+          <span class="menu-count">800</span>
+        </button>
+        <button class="menu-btn" data-nav="stats">
+          <span>📈</span>
+          <span>Statistika va Ballar</span>
+        </button>
+        <button class="menu-btn" data-nav="profile">
+          <span>👤</span>
+          <span>Profil</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="xp-card">
+          <div class="xp-card-top">
+            <span id="sb-level-badge" class="level-tag">Level 1</span>
+            <strong id="sb-xp-val">0 XP</strong>
+          </div>
+          <div class="xp-meter">
+            <div id="sb-xp-fill" class="xp-meter-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="rc-theme-toggle" class="btn btn-outline btn-full">
+          <span id="rc-theme-icon">🌙</span>
+          <span id="rc-theme-label">Tungi rejim</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="rc-main">
+      <!-- HEADER -->
+      <header class="rc-header">
+        <div class="header-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" aria-label="Menyuni ochish">☰</button>
+          <div>
+            <h2 id="hdr-greeting">Salom, Foydalanuvchi!</h2>
+            <p class="muted">RENTCAR — Premium avtomobil ijarasi va ta'lim markazi (Demo rejim)</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="pill-stat">
+            <span>⚡</span>
+            <strong id="hdr-xp">0 XP</strong>
+          </div>
+          <div class="pill-stat">
+            <span>🏅</span>
+            <strong id="hdr-level">Level 1</strong>
+          </div>
+          <button class="hdr-avatar" data-goto="profile" title="Profil">
+            <img id="hdr-avatar-img" src="" alt="Profil" />
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: ASOSIY DASHBOARD (AVTOMOBILLAR KATALOGI) -->
+      <main id="panel-dashboard" class="panel active">
+        <section class="card catalog-toolbar">
+          <div class="toolbar-top">
+            <div>
+              <span class="tag-pill">PREMIUM AVTOPARK • DEMO</span>
+              <h1>Avtomobillar katalogi</h1>
+              <p class="muted">Model bo‘yicha qidiring, brend bo‘yicha filtrlang va kunlik narx bo‘yicha saralang.</p>
+            </div>
+            <button class="btn btn-primary" data-goto="rental">Ijara sahifasiga o‘tish →</button>
+          </div>
+
+          <div class="filter-controls">
+            <input type="text" id="car-search" placeholder="Model, brend yoki xususiyat bo‘yicha qidiring..." />
+            <select id="car-brand-filter">
+              <option value="all">Barcha brendlar</option>
+            </select>
+            <select id="car-sort-select">
+              <option value="default">Saralash: Standart</option>
+              <option value="price-asc">Narx: Arzondan qimmatga</option>
+              <option value="price-desc">Narx: Qimmatdan arzonga</option>
+              <option value="year-desc">Yil: Eng yangilari</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="section-bar">
+          <h3>Mavjud avtomobillar</h3>
+          <span id="cars-count-badge" class="tag-pill">0 ta avtomobil</span>
+        </div>
+
+        <div id="cars-catalog-grid" class="cars-grid"></div>
+      </main>
+
+      <!-- VIEW 2: IJARA TIZIMI (KUNLIK NARX, SANA, HISOBLASH, TARIX) -->
+      <main id="panel-rental" class="panel">
+        <div class="section-bar">
+          <div>
+            <h2>🔑 Avtomobil ijara tizimi (Demo to‘lov)</h2>
+            <p class="muted">Avtomobil, boshlanish va qaytarish sanalarini tanlang — umumiy narx avtomatik hisoblanadi.</p>
+          </div>
+        </div>
+
+        <div class="rental-layout">
+          <!-- Booking Calculator Form -->
+          <section class="card">
+            <h3>Yangi ijara buyurtmasi</h3>
+            <form id="rental-order-form" class="form-grid" style="margin-top: 16px;">
+              <div class="form-group full-span">
+                <label for="rental-car-select">Avtomobilni tanlang</label>
+                <select id="rental-car-select" required></select>
+              </div>
+              <div class="form-group">
+                <label for="rental-start-date">Ijara boshlanish sanasi</label>
+                <input type="date" id="rental-start-date" required />
+              </div>
+              <div class="form-group">
+                <label for="rental-end-date">Qaytarish sanasi</label>
+                <input type="date" id="rental-end-date" required />
+              </div>
+
+              <div class="calc-summary-box full-span">
+                <div class="calc-row">
+                  <span>Kunlik narx:</span>
+                  <strong id="calc-daily-rate">$0 / kun</strong>
+                </div>
+                <div class="calc-row">
+                  <span>Ijara muddati:</span>
+                  <strong id="calc-days-count">1 kun</strong>
+                </div>
+                <div class="calc-row total-row">
+                  <span>Umumiy ijara narxi (Demo):</span>
+                  <strong id="calc-total-price">$0</strong>
+                </div>
+                <p class="muted" style="margin-top: 8px; font-size: 0.8rem;">
+                  * To‘lov haqiqiy amalga oshirilmaydi, demo rejimda rasmiylashtiriladi (+45 XP).
+                </p>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full full-span">
+                Buyurtmani tasdiqlash ✓
+              </button>
+            </form>
+          </section>
+
+          <!-- Selected Car Preview -->
+          <section id="rental-car-preview" class="card rental-preview-card"></section>
+        </div>
+
+        <!-- Ijara tarixi -->
+        <section class="card" style="margin-top: 24px;">
+          <div class="section-bar">
+            <div>
+              <h3>📋 Ijara tarixi</h3>
+              <p class="muted">Rasmiylashtirilgan barcha demo ijara buyurtmalari</p>
+            </div>
+            <span id="rental-history-count" class="tag-pill">0 ta buyurtma</span>
+          </div>
+          <div class="table-wrap">
+            <table class="rc-table">
+              <thead>
+                <tr>
+                  <th>Buyurtma ID</th>
+                  <th>Avtomobil</th>
+                  <th>Boshlanish</th>
+                  <th>Qaytarish</th>
+                  <th>Kunlar</th>
+                  <th>Kunlik narx</th>
+                  <th>Jami (Demo)</th>
+                  <th>Holat</th>
+                </tr>
+              </thead>
+              <tbody id="rental-history-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- VIEW 3: TA'LIM MARKAZI (LEARNING CENTER: 8 FAN x 100 TEST = 800 TEST) -->
+      <main id="panel-learning" class="panel">
+        <div id="lc-subjects-section">
+          <div class="section-bar">
+            <div>
+              <h2>🎓 Ta'lim markazi (Learning Center)</h2>
+              <p class="muted">8 ta fan bo‘yicha 100 tadan 4 variantli testlar (jami 800 test). Har to‘g‘ri javob uchun +25 XP!</p>
+            </div>
+          </div>
+          <div id="lc-subjects-grid" class="subjects-grid"></div>
+        </div>
+
+        <div id="lc-quiz-section" class="hidden">
+          <div class="quiz-bar card">
+            <button id="lc-back-btn" class="btn btn-outline">← Fanlarga qaytish</button>
+            <div class="quiz-title-info">
+              <span id="lc-sub-icon" class="emoji-lg">📐</span>
+              <div>
+                <h3 id="lc-sub-name">Matematika</h3>
+                <p id="lc-sub-progress" class="muted">0 / 100 test bajarildi</p>
+              </div>
+            </div>
+            <div class="quiz-tabs">
+              <button class="tab-chip active" data-lc-filter="all">Barchasi (100)</button>
+              <button class="tab-chip" data-lc-filter="unsolved">Ishlanmagan</button>
+              <button class="tab-chip" data-lc-filter="solved">Ishlangan</button>
+            </div>
+          </div>
+
+          <div class="quiz-grid">
+            <div class="card q-map-panel">
+              <h4>Testlar ro‘yxati (1–100)</h4>
+              <div id="lc-number-grid" class="q-num-grid"></div>
+            </div>
+
+            <div class="card q-stage-panel">
+              <div class="q-stage-top">
+                <span id="lc-q-badge" class="tag-pill">Test #1 / 100</span>
+                <span id="lc-q-status" class="status-chip">Yangi</span>
+              </div>
+              <h3 id="lc-q-prompt" class="q-prompt"></h3>
+              <div id="lc-q-choices" class="q-choices"></div>
+              <div id="lc-q-note" class="q-note hidden"></div>
+              <div class="q-footer-btns">
+                <button id="lc-prev-btn" class="btn btn-outline">← Oldingi</button>
+                <button id="lc-verify-btn" class="btn btn-primary">Javobni tekshirish</button>
+                <button id="lc-next-btn" class="btn btn-outline">Keyingi →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 4: STATISTIKA VA BALLAR -->
+      <main id="panel-stats" class="panel">
+        <div class="section-bar">
+          <div>
+            <h2>📈 Statistika va Ballar</h2>
+            <p class="muted">Kunlik bajarilgan vazifalar, haftalik darslar, test natijalari va XP hisoboti</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="card metric-card">
+            <span class="metric-icon">✅</span>
+            <div>
+              <p class="muted">Kunlik bajarilgan vazifalar</p>
+              <h2 id="st-daily-count">0</h2>
+            </div>
+          </div>
+          <div class="card metric-card">
+            <span class="metric-icon">📚</span>
+            <div>
+              <p class="muted">Haftalik darslar</p>
+              <h2 id="st-weekly-count">0</h2>
+            </div>
+          </div>
+          <div class="card metric-card">
+            <span class="metric-icon">🎯</span>
+            <div>
+              <p class="muted">Test natijalari</p>
+              <h2 id="st-test-score">0%</h2>
+            </div>
+          </div>
+          <div class="card metric-card">
+            <span class="metric-icon">⚡</span>
+            <div>
+              <p class="muted">Jami XP ballar</p>
+              <h2 id="st-xp-total">0 XP</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-panel" style="margin-top: 22px;">
+          <section class="card">
+            <h3>Haftalik faollik grafigi</h3>
+            <p class="muted" style="margin-bottom: 14px;">So‘nggi 7 kundagi vazifa va testlar dinamikasi</p>
+            <div id="rc-weekly-chart" class="bars-chart"></div>
+          </section>
+
+          <section class="card">
+            <h3>XP darajasi va fanlar progressi</h3>
+            <p class="muted" style="margin-bottom: 14px;">Har 200 XP — yangi Level</p>
+            <div class="level-showcase">
+              <span id="st-lvl-emoji" class="emoji-lg">🌱</span>
+              <div>
+                <h4 id="st-lvl-title">Level 1 — Boshlang‘ich</h4>
+                <p id="st-lvl-rem" class="muted">Keyingi levelga 200 XP qoldi</p>
+              </div>
+            </div>
+            <div class="xp-meter lg" style="margin: 14px 0;">
+              <div id="st-lvl-fill" class="xp-meter-fill" style="width: 0%"></div>
+            </div>
+            <div id="st-edu-bars" class="bars-stack"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- VIEW 5: PROFIL -->
+      <main id="panel-profile" class="panel">
+        <div class="section-bar">
+          <div>
+            <h2>👤 Foydalanuvchi Profili</h2>
+            <p class="muted">Avatar tanlang, galereyadan rasm yuklang va profil ma'lumotlarini tahrirlang</p>
+          </div>
+        </div>
+
+        <div class="two-col-panel">
+          <section class="card profile-center">
+            <div class="avatar-box">
+              <img id="prof-avatar-preview" src="" alt="Profil avatari" class="prof-avatar-lg" />
+              <label for="prof-gallery-input" class="gallery-btn">📷 Galereyadan rasm yuklash</label>
+              <input type="file" id="prof-gallery-input" accept="image/*" class="hidden" />
+            </div>
+            <h2 id="prof-fullname-display">Foydalanuvchi</h2>
+            <p id="prof-contact-display" class="muted">+998 90 000 00 00 • 25 yosh</p>
+
+            <div class="xp-card" style="margin: 18px 0; text-align: left;">
+              <div class="xp-card-top">
+                <strong id="prof-level-heading">Level 1</strong>
+                <span id="prof-xp-fraction">0 / 200 XP</span>
+              </div>
+              <div class="xp-meter">
+                <div id="prof-xp-bar" class="xp-meter-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <p class="muted" style="margin-bottom: 10px;">Tayyor avatarlar:</p>
+              <div id="prof-avatars-grid" class="avatars-grid"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>Profilni tahrirlash</h3>
+            <form id="prof-edit-form" class="form-grid" style="margin-top: 16px;">
+              <div class="form-group">
+                <label for="prof-fname">Ism</label>
+                <input type="text" id="prof-fname" required />
+              </div>
+              <div class="form-group">
+                <label for="prof-lname">Familiya</label>
+                <input type="text" id="prof-lname" required />
+              </div>
+              <div class="form-group">
+                <label for="prof-age-input">Yosh</label>
+                <input type="number" id="prof-age-input" min="18" max="99" required />
+              </div>
+              <div class="form-group">
+                <label for="prof-phone-input">Telefon raqam</label>
+                <input type="tel" id="prof-phone-input" required />
+              </div>
+              <div class="form-actions full-span">
+                <button type="submit" class="btn btn-primary">O‘zgarishlarni saqlash</button>
+                <button type="button" id="prof-reset-btn" class="btn btn-danger-outline">Ma'lumotlarni tozalash</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- AVTOMOBIL TAFSILOTLARI MODAL OYNASI -->
+  <div id="car-detail-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-top">
+        <div>
+          <span id="cd-brand-tag" class="tag-pill">Brend</span>
+          <h2 id="cd-title" style="margin-top: 6px;">Avtomobil modeli</h2>
+          <p id="cd-subtitle" class="muted"></p>
+        </div>
+        <button id="cd-close-btn" class="icon-btn">✕</button>
+      </div>
+
+      <img id="cd-image" src="" alt="Avtomobil rasmi" class="detail-car-img" />
+
+      <div class="specs-grid">
+        <div class="spec-box"><span>Yil</span><strong id="cd-year"></strong></div>
+        <div class="spec-box"><span>Kunlik narx</span><strong id="cd-price"></strong></div>
+        <div class="spec-box"><span>Dvigatel</span><strong id="cd-engine"></strong></div>
+        <div class="spec-box"><span>Uzatmalar qutisi</span><strong id="cd-gearbox"></strong></div>
+        <div class="spec-box"><span>Yoqilg‘i sarfi</span><strong id="cd-fuel"></strong></div>
+        <div class="spec-box"><span>O‘rindiqlar</span><strong id="cd-seats"></strong></div>
+      </div>
+
+      <p id="cd-desc" class="muted" style="margin: 14px 0 20px;"></p>
+
+      <div class="q-footer-btns">
+        <button id="cd-cancel-btn" class="btn btn-outline">Yopish</button>
+        <button id="cd-rent-now-btn" class="btn btn-primary">Shu avtomobilni ijaraga olish →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="rc-toast-box" class="rc-toast-box"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
